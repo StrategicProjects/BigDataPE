@@ -57,8 +57,8 @@ test_that("bdpe_fetch_data() sends the raw token and paging headers", {
   req <- env$requests[[1]]
   expect_equal(req$url, "https://www.bigdata.pe.gov.br/api/buscar?ano=2020")
   expect_equal(httr2::req_get_headers(req, "reveal")$Authorization, "secret")
-  expect_equal(req$headers$limit, 2L)
-  expect_equal(req$headers$offset, 3L)
+  expect_equal(as.integer(req$headers$limit), 2L)
+  expect_equal(as.integer(req$headers$offset), 3L)
   expect_equal(out$id, 4:5)
   expect_false("Mensagem" %in% names(out))
 })
@@ -67,7 +67,7 @@ test_that("bdpe_fetch_chunks() requests 50000 records per chunk by default", {
   withr::local_envvar(c(BigDataPE_ds = "secret"))
   env <- new.env()
   httr2::with_mocked_responses(mock_bdpe(env), bdpe_fetch_chunks("ds"))
-  expect_equal(env$requests[[1]]$headers$limit, 50000L)
+  expect_equal(as.integer(env$requests[[1]]$headers$limit), 50000L)
 })
 
 test_that("bdpe_fetch_chunks() pages through the data and drops Mensagem", {
@@ -79,7 +79,7 @@ test_that("bdpe_fetch_chunks() pages through the data and drops Mensagem", {
   )
   expect_equal(out$id, 1:7)
   expect_false("Mensagem" %in% names(out))
-  offsets <- vapply(env$requests, function(r) r$headers$offset %||% 0L, integer(1))
+  offsets <- vapply(env$requests, function(r) as.integer(r$headers$offset %||% 0L), integer(1))
   expect_equal(offsets, c(0L, 3L, 6L, 7L))
 })
 
