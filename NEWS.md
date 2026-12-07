@@ -1,4 +1,9 @@
-# BigDataPE (development version)
+# BigDataPE 0.3.1
+
+- The tests no longer depend on how 'httr2' stores request header values, so
+  they pass with both the current 'httr2' and the upcoming 1.4.0, which keeps
+  header values as character strings (#2, @hadley).
+- Added Hortênsia Nunes Braz de Oliveira as an author.
 
 # BigDataPE 0.3.0
 

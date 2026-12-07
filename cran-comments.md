@@ -1,27 +1,22 @@
 ## Test environments
 
-* local macOS, R 4.6.0 (`--as-cran`) — 0 errors | 0 warnings | 0 notes
-  (19 tests, HTTP mocked; the only local NOTE is the outdated system
-  HTML Tidy used for manual validation)
-* win-builder, R-devel (2026-09-30 r90605 ucrt) — Status: OK
-* GitHub Actions: macOS, Windows and Ubuntu (R release)
+* local macOS, R 4.6.0, 'httr2' 1.2.2 (`--as-cran`, 2026-12-07) —
+  0 errors | 0 warnings | 0 notes (19 tests, HTTP mocked)
 
-## Dependency
+## Reason for this update
 
-This version requires 'apifetch' >= 0.2.0 (same maintainer), published on
-CRAN on 2026-09-28. During that submission BigDataPE 0.2.0 was its only
-strong reverse dependency, and it passed the reverse-dependency check.
-
-## Breaking changes
-
-Two deliberate, documented behaviour changes (see NEWS.md): the default
-`chunk_size` of `bdpe_fetch_chunks()` is now 50000 (was 500000), and
-`bdpe_fetch_data()` drops the API's `Mensagem` status column. There are no
-reverse dependencies.
+Test-only fix sent by the 'httr2' maintainer (pull request #2) ahead of
+'httr2' 1.4.0, planned for 2027-01-07. There are no reverse dependencies.
 
 ## R CMD check results
 
 0 errors ✔ | 0 warnings ✔ | 0 notes ✔
+
+* Version 0.3.1 update: test-only fix requested by the 'httr2' maintainer ahead
+  of 'httr2' 1.4.0 (planned for 2027-01-07), which stores request header
+  values as character strings. The tests now coerce the header values before
+  comparing; according to the 'httr2' maintainer they pass with both the CRAN
+  and the development 'httr2'. No change to the package code. Also adds one author.
 
 * Version 0.3.0 update: requires 'apifetch' >= 0.2.0 (bug fixes in the
   underlying engine), adds an `overwrite` argument to `bdpe_store_token()`,
